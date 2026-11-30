@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RimbaRent Admin — Dashboard</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        rimba: {
+                            dark: '#163524',
+                            sidebar: '#173A28', // Warna hijau gelap sidebar
+                            primary: '#1C422E',
+                            light: '#2A6041',
+                            soft: '#EAF2EE',
+                            bg: '#F9F9F6',      // Warna cream/off-white background
+                            coral: '#DC765B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-rimba-bg text-slate-800 antialiased font-sans flex h-screen overflow-hidden">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-64 bg-rimba-sidebar text-white flex flex-col h-full shrink-0 shadow-xl z-20">
+        <!-- Logo & Brand -->
+        <div class="h-24 flex items-center px-6 gap-3 border-b border-white/5">
+            <div class="w-10 h-10 rounded-xl bg-rimba-coral flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                R
+            </div>
+            <div>
+                <h1 class="font-extrabold text-[15px] leading-tight">RimbaRent Admin</h1>
+                <p class="text-[10px] text-gray-400 mt-0.5 tracking-wider font-medium">Owner Portal V2.4</p>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="flex-1 py-6 px-4 space-y-1.5 overflow-y-auto">
+            <!-- Menu Aktif (Dashboard) -->
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm transition-all">
+                <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Dashboard
+            </a>
+
+            <!-- Menu Lainnya (Memunculkan Popup) -->
+            <button onclick="showDevModal()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-medium text-sm transition-all cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    Kelola Alat
+                </div>
+                <span class="bg-rimba-coral text-white text-[10px] font-bold px-2 py-0.5 rounded-full">32</span>
+            </button>
+
+            <button onclick="showDevModal()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-medium text-sm transition-all cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Transaksi / Sewa
+                </div>
+                <span class="bg-rimba-coral text-white text-[10px] font-bold px-2 py-0.5 rounded-full">6</span>
+            </button>
+
+            <button onclick="showDevModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-medium text-sm transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Operator
+            </button>
+
+            <button onclick="showDevModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-medium text-sm transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Laporan Keuangan
+            </button>
+
+            <button onclick="showDevModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-medium text-sm transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Pengaturan
+            </button>
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-white/5">
+            <button onclick="showDevModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 font-semibold text-sm transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Keluar (Logout)
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        
+        <!-- Top Navbar -->
+        <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10">
+            <h2 class="text-lg font-extrabold text-slate-900">Dashboard Admin Rental Alat</h2>
+            
+            <div class="flex items-center gap-4">
+                <!-- Notifikasi -->
+                <button onclick="showDevModal()" class="w-10 h-10 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center relative cursor-pointer transition">
+                    <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-rimba-coral rounded-full border border-white"></span>
+                </button>
+                
+                <!-- Profile -->
+                <div class="flex items-center gap-3 pl-4 border-l border-gray-200 cursor-pointer" onclick="showDevModal()">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-slate-900">Rental Owner</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Owner Portal V2.4</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-rimba-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                        RO
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Area Konten (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- Page Title & Subtitle -->
+            <div class="mb-6">
+                <h3 class="text-xl font-extrabold text-slate-900">Dashboard Utama</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">Ringkasan operasional rental outdoor hari ini</p>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="bg-rimba-soft rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 border border-emerald-100 shadow-sm">
+                <div>
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Sistem Berjalan Normal
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900">Halo, Pak Budi! Selamat Datang Kembali 👋</h4>
+                    <p class="text-xs text-slate-600 mt-1 font-medium">Selamat Datang di webku</p>
+                </div>
+                <button onclick="showDevModal()" class="px-5 py-2.5 rounded-xl bg-rimba-primary hover:bg-rimba-dark text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Ekspor
+                </button>
+            </div>
+
+            <!-- Stats Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Pendapatan</p>
+                    <h4 class="text-2xl font-extrabold text-slate-900 mt-2">Rp 58.400.000</h4>
+                    <p class="text-[11px] font-bold text-emerald-600 mt-3 flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        +18.4% bulan ini
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Alat Disewakan</p>
+                    <h4 class="text-2xl font-extrabold text-slate-900 mt-2">34 Unit</h4>
+                    <div class="w-full bg-gray-100 rounded-full h-1.5 mt-4">
+                        <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 68%"></div>
+                    </div>
+                    <p class="text-[11px] font-bold text-slate-500 mt-2 flex items-center gap-1">
+                        <span class="text-emerald-500">✓</span> 68% Utilisasi Stok
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Pelanggan</p>
+                    <h4 class="text-2xl font-extrabold text-slate-900 mt-2">182 Orang</h4>
+                    <p class="text-[11px] font-bold text-emerald-600 mt-3 flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        +15 member baru
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pemeliharaan / Rusak</p>
+                    <h4 class="text-2xl font-extrabold text-slate-900 mt-2">3 Unit</h4>
+                    <p class="text-[11px] font-bold text-rose-500 mt-3 flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Butuh perbaikan
+                    </p>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                
+                <!-- Line Chart (Menduduki 3 kolom) -->
+                <div class="lg:col-span-3 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col">
+                    <div class="mb-8">
+                        <h4 class="text-sm font-extrabold text-slate-900">Grafik Pendapatan Bulanan</h4>
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Performa finansial 6 bulan terakhir (dalam Juta Rupiah)</p>
+                    </div>
+                    
+                    <!-- SVG Line Chart Simple -->
+                    <div class="relative flex-1 min-h-[180px] w-full flex items-end">
+                        <svg viewBox="0 0 500 150" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#EAF2EE" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Area Fill -->
+                            <path d="M0,130 C50,140 100,110 150,100 C200,90 250,100 300,60 C350,20 400,10 500,10 L500,150 L0,150 Z" fill="url(#chartGradient)" />
+                            
+                            <!-- Line Stroke -->
+                            <path d="M0,130 C50,140 100,110 150,100 C200,90 250,100 300,60 C350,20 400,10 500,10" fill="none" stroke="#1C422E" stroke-width="2.5" stroke-linecap="round"/>
+                            
+                            <!-- Dot at the end -->
+                            <circle cx="500" cy="10" r="4" fill="#1C422E" />
+                            <circle cx="500" cy="10" r="2" fill="#FFFFFF" />
+                        </svg>
+
+                        <!-- X-Axis Labels -->
+                        <div class="absolute -bottom-6 left-0 w-full flex justify-between text-[10px] font-bold text-slate-400 px-2">
+                            <span>Jun</span>
+                            <span>Jul</span>
+                            <span>Agu</span>
+                            <span>Sep</span>
+                            <span>Okt</span>
+                            <span class="text-slate-800">Nov</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart List (Menduduki 2 kolom) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div class="mb-6">
+                        <h4 class="text-sm font-extrabold text-slate-900">Kategori Alat & Stok</h4>
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Pemetaan stok keseluruhan unit</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Bar 1 -->
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold mb-1.5">
+                                <span class="text-slate-700">Tenda & Camping</span>
+                                <span class="text-slate-500">14/16</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-1.5">
+                                <div class="bg-rimba-primary h-1.5 rounded-full" style="width: 87.5%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bar 2 -->
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold mb-1.5">
+                                <span class="text-slate-700">Tas & Carrier</span>
+                                <span class="text-slate-500">12/15</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-1.5">
+                                <div class="bg-rimba-primary h-1.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bar 3 -->
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold mb-1.5">
+                                <span class="text-slate-700">Masak & Tidur</span>
+                                <span class="text-slate-500">8/10</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-1.5">
+                                <div class="bg-rimba-coral h-1.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= MODAL PENGEMBANGAN ================= -->
+    <div id="devModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="devModalCard" class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100 opacity-0 scale-95 transition-all duration-200 ease-out">
+            
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-rimba-soft flex items-center justify-center mb-4">
+                <svg class="w-7 h-7 text-rimba-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v3.75m0 3.75h.008M10.34 3.94l-7.5 12.99A1.5 1.5 0 004.14 19.5h15.72a1.5 1.5 0 001.3-2.57l-7.5-12.99a1.5 1.5 0 00-2.6 0z"/>
+                </svg>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                Website Sedang Dalam Pengembangan
+            </h3>
+
+            <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                Fitur navigasi halaman ini belum tersedia saat ini. Tim kami sedang menyiapkan pengalaman terbaik untuk Anda. Silakan kembali lagi nanti!
+            </p>
+
+            <button type="button" onclick="hideDevModal()" class="mt-6 w-full px-4 py-3 rounded-xl bg-rimba-primary hover:bg-rimba-dark text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const devModal = document.getElementById('devModal');
+        const devModalCard = document.getElementById('devModalCard');
+
+        // Fungsi untuk menampilkan popup
+        function showDevModal() {
+            devModal.classList.remove('hidden');
+            // Paksa reflow agar animasi berjalan
+            void devModalCard.offsetWidth;
+            devModalCard.classList.remove('opacity-0', 'scale-95');
+            devModalCard.classList.add('opacity-100', 'scale-100');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Fungsi untuk menyembunyikan popup
+        function hideDevModal() {
+            devModalCard.classList.remove('opacity-100', 'scale-100');
+            devModalCard.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                devModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 180);
+        }
+
+        // Menutup popup jika area luar (backdrop) diklik
+        devModal.addEventListener('click', (e) => {
+            if (e.target === devModal) hideDevModal();
+        });
+
+        // Menutup popup jika tombol 'Escape' ditekan
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !devModal.classList.contains('hidden')) {
+                hideDevModal();
+            }
+        });
+    </script>
+</body>
+</html>
