@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RimbaRent — Sewa Alat Outdoor & Camping Praktis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#132A1F',
+                            900: '#1B3B2B',
+                            800: '#234936',
+                            700: '#2E5E46',
+                            100: '#E6EFEA',
+                        },
+                        cream: {
+                            50: '#FCFBF7',
+                            100: '#F6F3E6',
+                            200: '#EBE5CE',
+                            300: '#DFD7BA',
+                        },
+                        terracotta: {
+                            500: '#D96B4F',
+                            600: '#C4583D',
+                            100: '#FCECE8',
+                        },
+                        ink: '#1E2923'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F6F3E6;
+            color: #1E2923;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F3E6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234936;
+            border-radius: 9999px;
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(27, 59, 43, 0.14);
+        }
+        /* Custom checkbox styling */
+        .custom-checkbox:checked {
+            background-color: #D96B4F;
+            border-color: #D96B4F;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-forest-900 text-white shadow-md border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                
+                <!-- Brand Logo + Location Selector -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <!-- Logo -->
+                    <a href="#" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center font-display font-extrabold text-xl text-white shadow-sm group-hover:bg-terracotta-600 transition">
+                            R
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block font-display font-bold text-lg tracking-tight text-white">RimbaRent</span>
+                            <span class="block text-[10px] font-semibold tracking-widest text-cream-200/80 uppercase">Sewa Alat Outdoor</span>
+                        </div>
+                    </a>
+
+                    <!-- Location Picker (Hidden on smallest mobile, shown on sm+) -->
+                    <div class="hidden sm:flex items-center gap-2 pl-4 border-l border-forest-700/80">
+                        <svg class="w-4 h-4 text-terracotta-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418-4.418-7-7.582-7-11a7 7 0 1114 0c0 3.418-2.582 6.582-7 11z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                        <div class="text-left">
+                            <p class="text-[11px] text-cream-200/75 leading-none">Lokasi Kamu:</p>
+                            <select id="citySelector" onchange="updateLocation(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1">
+                                <option value="Bandung, Jawa Barat" class="text-ink">Bandung, Jawa Barat</option>
+                                <option value="Bogor & Puncak" class="text-ink">Bogor & Puncak</option>
+                                <option value="Malang & Batu" class="text-ink">Malang & Batu</option>
+                                <option value="Yogyakarta" class="text-ink">Yogyakarta</option>
+                                <option value="Garut & Papandayan" class="text-ink">Garut & Papandayan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 max-w-xl">
+                    <form onsubmit="handleSearch(event)" class="relative flex items-center">
+                        <input 
+                            id="searchInput"
+                            type="text" 
+                            placeholder="Cari paket bundling, tenda, carrier, atau rental terdekat..." 
+                            class="w-full bg-cream-50 text-ink placeholder-gray-400 text-sm rounded-xl pl-4 pr-12 py-2.5 focus:outline-none focus:ring-2 focus:ring-terracotta-500 shadow-inner"
+                        >
+                        <button type="submit" aria-label="Cari alat" class="absolute right-1.5 bg-terracotta-500 hover:bg-terracotta-600 text-white p-2 rounded-lg transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Auth & Quick Cart Buttons -->
+                <div class="order-2 md:order-3 flex items-center gap-2.5">
+                    <a href="#simulasi-sewa" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-cream-100 hover:text-terracotta-500 transition px-2 py-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Simulasi Sewa
+                    </a>
+                    <button onclick="openAuthModal('Masuk')" class="px-4 py-2 rounded-xl border border-forest-700 bg-forest-800/70 hover:bg-forest-700 text-xs sm:text-sm font-semibold text-white transition">
+                        Masuk
+                    </button>
+                    <button onclick="openAuthModal('Daftar')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-xs sm:text-sm font-semibold text-white shadow-sm transition">
+                        Daftar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-forest-900 text-white overflow-hidden">
+        <!-- Decorative Background Circles matching reference -->
+        <div class="absolute right-0 top-0 w-[520px] h-[520px] bg-forest-800/45 rounded-full -translate-y-1/4 translate-x-1/4 pointer-events-none"></div>
+        <div class="absolute right-36 bottom-0 w-[340px] h-[340px] bg-forest-700/25 rounded-full translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:py-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-800/90 border border-forest-700 text-xs font-medium text-cream-100">
+                        <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                        <span>Sewa Praktis, Hemat Bundling & Poin Loyalitas</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight text-white">
+                        Jelajahi Alam Tanpa Ribet Beli Alat!
+                    </h1>
+
+                    <p class="text-cream-100/85 text-sm sm:text-base leading-relaxed max-w-xl">
+                        Pilih paket bundling camping lengkap, cek ketersediaan stok real-time di <strong id="heroLocationText" class="text-white font-semibold">Bandung, Jawa Barat</strong>, nikmati diskon sewa jangka panjang, dan kumpulkan poin setiap petualangan.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="#paket-bundling" class="px-6 py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-terracotta-500/20 transition transform hover:-translate-y-0.5">
+                            Jelajahi Paket & Rental
+                        </a>
+                        <a href="#simulasi-sewa" class="px-5 py-3 rounded-xl border border-forest-700 bg-forest-800/60 hover:bg-forest-800 text-left transition">
+                            <span class="block text-[10px] tracking-wider uppercase text-cream-200/75 font-semibold">Tersedia di</span>
+                            <span class="block font-display font-bold text-sm text-white">25+ KOTA & MITRA RESMI</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Value Highlights from Profit Maximizer -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-forest-800/90 max-w-lg">
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-xl text-terracotta-500">Hemat 24%</p>
+                            <p class="text-xs text-cream-200/75">Paket Bundling Lengkap</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-xl text-white">Diskon Durasi</p>
+                            <p class="text-xs text-cream-200/75">Sewa 2–5 Hari Lebih Murah</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-xl text-emerald-400">3 Tier Member</p>
+                            <p class="text-xs text-cream-200/75">Tukar Poin Jadi Voucher</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Vector Landscape Illustration (Matches Reference Image Aesthetic) -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden bg-forest-950/50 border border-forest-700/60 shadow-2xl">
+                        <svg viewBox="0 0 640 360" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sky & Soft Glowing Moon -->
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#173426"/>
+                                    <stop offset="100%" stop-color="#244B37"/>
+                                </linearGradient>
+                                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#F6F3E6" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#F6F3E6" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="640" height="360" fill="url(#skyGrad)"/>
+                            
+                            <!-- Ambient Circle & Moon -->
+                            <circle cx="470" cy="120" r="145" fill="url(#moonGlow)"/>
+                            <circle cx="295" cy="72" r="14" fill="#F6F3E6" opacity="0.9"/>
+
+                            <!-- Distant Mountain Peaks with Snow/Light Caps -->
+                            <polygon points="150,285 265,125 380,285" fill="#2A5740"/>
+                            <polygon points="265,125 236,165 253,160 265,172 277,158 294,165" fill="#F6F3E6"/>
+                            
+                            <polygon points="365,285 480,100 605,285" fill="#214633"/>
+                            <polygon points="480,100 448,150 468,144 480,158 494,142 512,150" fill="#F6F3E6"/>
+
+                            <!-- Midground Hills -->
+                            <path d="M0,255 Q160,210 340,260 T640,235 L640,360 L0,360 Z" fill="#1C3C2C"/>
+                            
+                            <!-- Pine Trees Left -->
+                            <g fill="#152E22">
+                                <polygon points="95,255 112,205 129,255"/>
+                                <polygon points="90,275 112,220 134,275"/>
+                                <polygon points="135,265 148,225 161,265"/>
+                                <polygon points="131,280 148,238 165,280"/>
+                            </g>
+
+                            <!-- Pine Trees Right -->
+                            <g fill="#152E22">
+                                <polygon points="535,248 556,185 577,248"/>
+                                <polygon points="528,272 556,202 584,272"/>
+                                <polygon points="585,258 602,208 619,258"/>
+                                <polygon points="580,278 602,222 624,278"/>
+                            </g>
+
+                            <!-- Foreground Ground Curve -->
+                            <path d="M0,295 Q310,255 640,290 L640,360 L0,360 Z" fill="#142C20"/>
+
+                            <!-- Main Terracotta A-Frame / Ridge Tent -->
+                            <g transform="translate(335, 192)">
+                                <!-- Tent Side Body -->
+                                <polygon points="45,0 165,12 195,90 78,94" fill="#D96B4F"/>
+                                <!-- Tent Front Triangle -->
+                                <polygon points="45,0 0,88 78,94" fill="#BA5338"/>
+                                <!-- Tent Entrance Opening -->
+                                <polygon points="45,18 22,90 58,92" fill="#132A1F"/>
+                                <!-- Tent Guy Lines -->
+                                <line x1="45" y1="0" x2="-14" y2="88" stroke="#F6F3E6" stroke-width="1.2" opacity="0.5"/>
+                                <line x1="165" y1="12" x2="212" y2="89" stroke="#F6F3E6" stroke-width="1.2" opacity="0.5"/>
+                            </g>
+
+                            <!-- Cozy Campfire -->
+                            <g transform="translate(275, 266)">
+                                <!-- Logs -->
+                                <rect x="4" y="18" width="24" height="4" rx="2" transform="rotate(18 16 20)" fill="#5C3A21"/>
+                                <rect x="4" y="18" width="24" height="4" rx="2" transform="rotate(-18 16 20)" fill="#754A2B"/>
+                                <!-- Outer Flame -->
+                                <path d="M16,0 C24,9 24,18 16,20 C8,18 8,9 16,0 Z" fill="#F2994A"/>
+                                <!-- Inner Flame -->
+                                <path d="M16,7 C20,12 20,17 16,19 C12,17 12,12 16,7 Z" fill="#F6F3E6"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Subtle Curved Bottom Divider transitioning to Cream -->
+        <div class="w-full overflow-hidden leading-none">
+            <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-7 sm:h-11 preserve-3d">
+                <path d="M0 48H1440V14C1120 46 360 -12 0 28V48Z" fill="#F6F3E6"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 1: PAKET BUNDLING CAMPING ==================== -->
+    <section id="paket-bundling" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header + Filter Pills (Matching Reference UI) -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block text-xs font-bold tracking-wider uppercase text-terracotta-500 mb-1">Strategi Hemat & Praktis</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+                        Paket Bundling Camping Pilihan
+                    </h2>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Gabungan perlengkapan siap pakai dengan harga lebih hemat dibanding sewa satuan di <span id="bundlingCityLabel" class="font-semibold text-forest-800">Bandung</span>.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2" id="bundlingFilters">
+                    <button onclick="filterPackages('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-white shadow-sm transition">
+                        Semua Paket
+                    </button>
+                    <button onclick="filterPackages('solo', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-cream-300 text-ink hover:border-forest-800 transition">
+                        Solo & Couple
+                    </button>
+                    <button onclick="filterPackages('family', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-cream-300 text-ink hover:border-forest-800 transition">
+                        Keluarga
+                    </button>
+                    <button onclick="filterPackages('adventure', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-cream-300 text-ink hover:border-forest-800 transition">
+                        Hiking & Adventure
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Bundling Cards Grid (Exact match to Document Section 3.1) -->
+            <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Paket Solo -->
+                <article data-category="solo" class="package-card card-hover bg-white rounded-2xl border border-cream-200 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <!-- Vector Banner Header -->
+                        <div class="relative h-32 bg-forest-900 overflow-hidden">
+                            <svg viewBox="0 0 320 130" class="w-full h-full object-cover">
+                                <rect width="320" height="130" fill="#234936"/>
+                                <polygon points="40,130 110,45 180,130" fill="#2E5E46"/>
+                                <polygon points="150,130 230,35 310,130" fill="#1B3B2B"/>
+                                <polygon points="145,112 185,55 235,62 248,112" fill="#D96B4F"/>
+                                <polygon points="145,112 185,55 198,112" fill="#BA5338"/>
+                                <rect y="108" width="320" height="22" fill="#132A1F"/>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-sm text-[11px] font-bold text-emerald-300 border border-forest-700">
+                                HEMAT 15%
+                            </span>
+                            <div class="absolute bottom-2 left-4 w-11 h-11 rounded-full bg-forest-900 border-2 border-white flex items-center justify-center text-white font-display font-bold text-xs shadow">
+                                SOLO
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-lg text-ink">Paket Solo</h3>
+                                <span class="text-xs font-semibold text-amber-600 flex items-center gap-1">
+                                    ★ 4.9 <span class="text-gray-400 font-normal">(180)</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-forest-800 font-medium mb-3">Ideal untuk solo camper & minimalist</p>
+                            
+                            <ul class="space-y-2 text-xs text-gray-600 mb-4">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Tenda Kapasitas 1 Orang</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Sleeping Bag Polar Hangat</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Matras Camping Foil/Spons</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-cream-50 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-gray-400 line-through">Rp65.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-base text-ink">Rp55.000</span>
+                                <span class="text-[11px] text-gray-500">/ hari</span>
+                            </div>
+                        </div>
+                        <button onclick="selectPackageToSimulator('Paket Solo (Tenda 1P + SB + Matras)', 55000)" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-semibold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 2: Paket Couple -->
+                <article data-category="solo" class="package-card card-hover bg-white rounded-2xl border border-cream-200 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="relative h-32 bg-forest-900 overflow-hidden">
+                            <svg viewBox="0 0 320 130" class="w-full h-full object-cover">
+                                <rect width="320" height="130" fill="#1F4231"/>
+                                <circle cx="80" cy="34" r="9" fill="#F6F3E6" opacity="0.85"/>
+                                <polygon points="30,130 115,40 200,130" fill="#2A5841"/>
+                                <polygon points="145,112 185,55 235,62 248,112" fill="#D96B4F"/>
+                                <polygon points="145,112 185,55 198,112" fill="#BA5338"/>
+                                <rect y="108" width="320" height="22" fill="#132A1F"/>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-terracotta-500 text-[11px] font-bold text-white shadow-sm">
+                                TERLARIS
+                            </span>
+                            <div class="absolute bottom-2 left-4 w-11 h-11 rounded-full bg-white border-2 border-forest-900 flex items-center justify-center text-forest-900 font-display font-bold text-[10px] shadow">
+                                COUPLE
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-lg text-ink">Paket Couple</h3>
+                                <span class="text-xs font-semibold text-amber-600 flex items-center gap-1">
+                                    ★ 4.9 <span class="text-gray-400 font-normal">(340)</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-forest-800 font-medium mb-3">Pas untuk berdua, hemat & ringkas</p>
+                            
+                            <ul class="space-y-2 text-xs text-gray-600 mb-4">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Tenda Dome 2 Orang (Double Layer)</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>2x Sleeping Bag Nyaman</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>2x Matras Camping</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-cream-50 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-gray-400 line-through">Rp105.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-base text-ink">Rp85.000</span>
+                                <span class="text-[11px] text-gray-500">/ hari</span>
+                            </div>
+                        </div>
+                        <button onclick="selectPackageToSimulator('Paket Couple (Tenda 2P + 2 SB + 2 Matras)', 85000)" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-semibold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 3: Paket Family -->
+                <article data-category="family" class="package-card card-hover bg-white rounded-2xl border border-cream-200 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="relative h-32 bg-forest-900 overflow-hidden">
+                            <svg viewBox="0 0 320 130" class="w-full h-full object-cover">
+                                <rect width="320" height="130" fill="#234936"/>
+                                <polygon points="20,130 95,48 170,130" fill="#2E5E46"/>
+                                <polygon points="130,112 178,46 244,54 260,112" fill="#D96B4F"/>
+                                <polygon points="130,112 178,46 196,112" fill="#BA5338"/>
+                                <rect y="108" width="320" height="22" fill="#132A1F"/>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-sm text-[11px] font-bold text-emerald-300 border border-forest-700">
+                                HEMAT 22%
+                            </span>
+                            <div class="absolute bottom-2 left-4 w-11 h-11 rounded-full bg-forest-800 border-2 border-white flex items-center justify-center text-white font-display font-bold text-[10px] shadow">
+                                FAMILY
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-lg text-ink">Paket Family</h3>
+                                <span class="text-xs font-semibold text-amber-600 flex items-center gap-1">
+                                    ★ 4.9 <span class="text-gray-400 font-normal">(215)</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-forest-800 font-medium mb-3">Kenyamanan maksimal untuk keluarga</p>
+                            
+                            <ul class="space-y-2 text-xs text-gray-600 mb-4">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Tenda Keluarga Luas (4-6 Org)</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Lampu Camping LED Terang</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Meja Lipat + Set Kursi Camping</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-cream-50 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-gray-400 line-through">Rp180.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-base text-ink">Rp140.000</span>
+                                <span class="text-[11px] text-gray-500">/ hari</span>
+                            </div>
+                        </div>
+                        <button onclick="selectPackageToSimulator('Paket Family (Tenda Keluarga + Lampu + Meja & Kursi)', 140000)" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-semibold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 4: Paket Adventure -->
+                <article data-category="adventure" class="package-card card-hover bg-white rounded-2xl border border-cream-200 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="relative h-32 bg-forest-950 overflow-hidden">
+                            <svg viewBox="0 0 320 130" class="w-full h-full object-cover">
+                                <rect width="320" height="130" fill="#173325"/>
+                                <circle cx="92" cy="32" r="8" fill="#F6F3E6" opacity="0.8"/>
+                                <polygon points="50,130 140,32 230,130" fill="#234936"/>
+                                <polygon points="140,32 122,52 134,49 140,56 147,48 158,52" fill="#F6F3E6"/>
+                                <polygon points="155,112 192,58 238,64 250,112" fill="#D96B4F"/>
+                                <rect y="108" width="320" height="22" fill="#11241A"/>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-sm text-[11px] font-bold text-emerald-300 border border-forest-700">
+                                HEMAT 20%
+                            </span>
+                            <div class="absolute bottom-2 left-4 w-11 h-11 rounded-full bg-terracotta-500 border-2 border-white flex items-center justify-center text-white font-display font-bold text-[10px] shadow">
+                                TREK
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-lg text-ink">Paket Adventure</h3>
+                                <span class="text-xs font-semibold text-amber-600 flex items-center gap-1">
+                                    ★ 4.8 <span class="text-gray-400 font-normal">(152)</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-forest-800 font-medium mb-3">Perlengkapan pendakian & summit attack</p>
+                            
+                            <ul class="space-y-2 text-xs text-gray-600 mb-4">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Carrier Gunung 60L + Raincover</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Trekking Pole Ringan</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center font-bold">✓</span>
+                                    <span>1x Headlamp Waterproof</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-cream-50 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-gray-400 line-through">Rp75.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-base text-ink">Rp60.000</span>
+                                <span class="text-[11px] text-gray-500">/ hari</span>
+                            </div>
+                        </div>
+                        <button onclick="selectPackageToSimulator('Paket Adventure (Carrier 60L + Trekking Pole + Headlamp)', 60000)" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-semibold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 2: SIMULASI SEWA PINTAR (PROFIT MAXIMIZER ENGINE) ==================== -->
+    <section id="simulasi-sewa" class="py-14 bg-cream-200/55 border-y border-cream-300/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Title -->
+            <div class="max-w-3xl mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold mb-2">
+                    Simulasi Interaktif Pelanggan
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+                    Atur Perlengkapan, Durasi & Lihat Hematnya
+                </h2>
+                <p class="text-sm text-gray-600 mt-1.5">
+                    Coba langsung pengalaman menyewa di RimbaRent: pilih tenda atau paket, tambahkan alat pelengkap, pilih durasi sewa lebih lama untuk harga spesial, hingga masukkan voucher promo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- LEFT COLUMN: Interactive Configurator (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Step 1: Pilih Item Utama -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-forest-900 text-white text-xs flex items-center justify-center">1</span>
+                                Pilih Alat atau Paket Utama
+                            </h3>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Stok Real-Time Tersedia
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mainItemSelector">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mainItem" value="Sewa Tenda Dome (Simulasi Standar)" data-price="100000" class="peer sr-only" checked onchange="recalculateOrder()">
+                                <div class="p-3.5 rounded-xl border-2 border-cream-200 peer-checked:border-forest-900 peer-checked:bg-forest-100/40 transition">
+                                    <div class="flex justify-between items-start">
+                                        <span class="font-bold text-sm text-ink">Sewa Tenda Dome</span>
+                                        <span class="text-xs font-bold text-terracotta-600">Rp100.000/hr</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Simulasi dasar sewa tenda (seperti contoh tabel)</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mainItem" value="Tenda Satuan (Skema Hemat Durasi)" data-price="50000" class="peer sr-only" onchange="recalculateOrder()">
+                                <div class="p-3.5 rounded-xl border-2 border-cream-200 peer-checked:border-forest-900 peer-checked:bg-forest-100/40 transition">
+                                    <div class="flex justify-between items-start">
+                                        <span class="font-bold text-sm text-ink">Tenda 2P (Skema Durasi)</span>
+                                        <span class="text-xs font-bold text-terracotta-600">Rp50.000/hr</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Harga bertingkat khusus: 2hr 90rb, 3hr 125rb, 5hr 190rb</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mainItem" value="Paket Couple (Tenda 2P + 2 SB + 2 Matras)" data-price="85000" class="peer sr-only" onchange="recalculateOrder()">
+                                <div class="p-3.5 rounded-xl border-2 border-cream-200 peer-checked:border-forest-900 peer-checked:bg-forest-100/40 transition">
+                                    <div class="flex justify-between items-start">
+                                        <span class="font-bold text-sm text-ink">Paket Couple Bundling</span>
+                                        <span class="text-xs font-bold text-terracotta-600">Rp85.000/hr</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Tenda 2 orang, 2 sleeping bag, 2 matras</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mainItem" value="Paket Family (Tenda Keluarga + Lampu + Meja & Kursi)" data-price="140000" class="peer sr-only" onchange="recalculateOrder()">
+                                <div class="p-3.5 rounded-xl border-2 border-cream-200 peer-checked:border-forest-900 peer-checked:bg-forest-100/40 transition">
+                                    <div class="flex justify-between items-start">
+                                        <span class="font-bold text-sm text-ink">Paket Family Bundling</span>
+                                        <span class="text-xs font-bold text-terracotta-600">Rp140.000/hr</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Tenda keluarga, lampu, meja, dan kursi</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Custom Selected Package Banner (Shown if user clicked Solo/Adventure from above) -->
+                        <div id="customPackageNotice" class="hidden mt-3 p-3 rounded-xl bg-forest-100 border border-forest-700/30 flex items-center justify-between text-xs">
+                            <span class="font-semibold text-forest-900" id="customPackageText">Paket terpilih</span>
+                            <button type="button" onclick="resetToDefaultItem()" class="text-terracotta-600 font-bold underline">Ganti</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Rekomendasi Alat Tambahan (UPSELLING - Section 3.2 & 6) -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-forest-900 text-white text-xs flex items-center justify-center">2</span>
+                                Rekomendasi Perlengkapan Pelengkap
+                            </h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                Sering disewa bersama tenda
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">
+                            Lengkapi kebutuhan masak dan kenyamanan di area camp tanpa repot mencari terpisah:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Upsell 1: Lampu Camping -->
+                            <label class="cursor-pointer relative flex flex-col justify-between p-3.5 rounded-xl border border-cream-300 hover:border-terracotta-500 bg-cream-50/60 transition">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                                        <!-- Lantern SVG -->
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path d="M9 3h6m-5 4h4l2 10H8L10 7zM7 17h10M12 1v2"/>
+                                        </svg>
+                                    </div>
+                                    <input type="checkbox" id="upsellLamp" data-name="Lampu Camping" data-price="15000" checked onchange="recalculateOrder()" class="custom-checkbox w-4 h-4 rounded text-terracotta-500 focus:ring-terracotta-500">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs text-ink">Lampu Camping</p>
+                                    <p class="text-[11px] text-gray-500 mt-0.5">Penerangan tenda malam hari</p>
+                                    <p class="font-display font-bold text-xs text-terracotta-600 mt-2">+Rp15.000 <span class="font-normal text-gray-400">/hari</span></p>
+                                </div>
+                            </label>
+
+                            <!-- Upsell 2: Kompor Portable -->
+                            <label class="cursor-pointer relative flex flex-col justify-between p-3.5 rounded-xl border border-cream-300 hover:border-terracotta-500 bg-cream-50/60 transition">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div class="w-8 h-8 rounded-lg bg-terracotta-100 text-terracotta-600 flex items-center justify-center">
+                                        <!-- Stove / Flame SVG -->
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8zM5 19h14M7 16h10"/>
+                                        </svg>
+                                    </div>
+                                    <input type="checkbox" id="upsellStove" data-name="Kompor Portable" data-price="20000" checked onchange="recalculateOrder()" class="custom-checkbox w-4 h-4 rounded text-terracotta-500 focus:ring-terracotta-500">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs text-ink">Kompor Portable</p>
+                                    <p class="text-[11px] text-gray-500 mt-0.5">Praktis untuk masak & seduh kopi</p>
+                                    <p class="font-display font-bold text-xs text-terracotta-600 mt-2">+Rp20.000 <span class="font-normal text-gray-400">/hari</span></p>
+                                </div>
+                            </label>
+
+                            <!-- Upsell 3: Kursi Lipat -->
+                            <label class="cursor-pointer relative flex flex-col justify-between p-3.5 rounded-xl border border-cream-300 hover:border-terracotta-500 bg-cream-50/60 transition">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div class="w-8 h-8 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center">
+                                        <!-- Chair SVG -->
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path d="M6 4v16M18 11v9M6 12h12M6 20l6-5 6 5"/>
+                                        </svg>
+                                    </div>
+                                    <input type="checkbox" id="upsellChair" data-name="Kursi Lipat" data-price="15000" onchange="recalculateOrder()" class="custom-checkbox w-4 h-4 rounded text-terracotta-500 focus:ring-terracotta-500">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs text-ink">Kursi Lipat</p>
+                                    <p class="text-[11px] text-gray-500 mt-0.5">Santai nyaman di depan tenda</p>
+                                    <p class="font-display font-bold text-xs text-terracotta-600 mt-2">+Rp15.000 <span class="font-normal text-gray-400">/hari</span></p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Live Comparison Box (Matching Section 6 Document Table) -->
+                        <div class="mt-4 p-3.5 rounded-xl bg-forest-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                            <div>
+                                <span class="text-cream-200/75 block">Perbandingan Nilai Pesanan (Per Hari):</span>
+                                <span class="font-semibold">Tanpa Tambahan: <span id="compWithoutUpsell" class="text-cream-100">Rp100.000</span></span>
+                                <span class="mx-2 text-forest-700">|</span>
+                                <span class="font-bold text-emerald-300">Dengan Perlengkapan Pilihan: <span id="compWithUpsell">Rp135.000</span></span>
+                            </div>
+                            <span id="upsellBadgeCount" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold text-[11px] self-start sm:self-auto">
+                                +2 Alat Terpilih
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Diskon Berdasarkan Durasi Sewa (Section 3.4) -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-forest-900 text-white text-xs flex items-center justify-center">3</span>
+                                Pilih Tanggal Mulai & Durasi Sewa
+                            </h3>
+                            <span class="text-xs font-semibold text-forest-800">Sewa lebih lama, harga per hari makin turun!</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="rentalDate" class="block text-xs font-medium text-gray-600 mb-1">Tanggal Pengambilan Alat (Cek Ketersediaan Stok)</label>
+                            <input type="date" id="rentalDate" onchange="checkDateAvailability()" class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-cream-300 text-sm text-ink focus:outline-none focus:border-forest-800">
+                            <p id="dateStatusText" class="text-xs text-emerald-700 font-medium mt-1.5">✓ Semua perlengkapan tersedia pada tanggal pilihanmu.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="durationSelector">
+                            <button type="button" onclick="setDuration(1, 0, this)" class="duration-btn active p-3 rounded-xl border-2 border-forest-900 bg-forest-100/50 text-left transition">
+                                <span class="block font-display font-bold text-sm text-ink">1 Hari</span>
+                                <span class="block text-xs text-gray-600 mt-0.5">Tarif Normal</span>
+                                <span class="inline-block mt-1.5 text-[11px] font-semibold text-forest-800">Contoh: Rp50rb</span>
+                            </button>
+
+                            <button type="button" onclick="setDuration(2, 0.10, this)" class="duration-btn p-3 rounded-xl border-2 border-cream-200 hover:border-forest-700 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-ink">2 Hari</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">-10%</span>
+                                </div>
+                                <span class="block text-xs text-gray-600 mt-0.5">Paket Akhir Pekan</span>
+                                <span class="inline-block mt-1.5 text-[11px] font-semibold text-terracotta-600">Contoh: Rp90rb</span>
+                            </button>
+
+                            <button type="button" onclick="setDuration(3, 0.1667, this)" class="duration-btn p-3 rounded-xl border-2 border-cream-200 hover:border-forest-700 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-ink">3 Hari</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">-17%</span>
+                                </div>
+                                <span class="block text-xs text-gray-600 mt-0.5">Long Weekend</span>
+                                <span class="inline-block mt-1.5 text-[11px] font-semibold text-terracotta-600">Contoh: Rp125rb</span>
+                            </button>
+
+                            <button type="button" onclick="setDuration(5, 0.24, this)" class="duration-btn p-3 rounded-xl border-2 border-cream-200 hover:border-forest-700 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-ink">5 Hari</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-terracotta-100 text-terracotta-600">-24%</span>
+                                </div>
+                                <span class="block text-xs text-gray-600 mt-0.5">Ekspedisi Panjang</span>
+                                <span class="inline-block mt-1.5 text-[11px] font-semibold text-terracotta-600">Contoh: Rp190rb</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Layanan Tambahan / Add-on Service (Section 3.7) -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-ink flex items-center gap-2 mb-1">
+                            <span class="w-6 h-6 rounded-full bg-forest-900 text-white text-xs flex items-center justify-center">4</span>
+                            Layanan Tambahan (Add-on Service)
+                        </h3>
+                        <p class="text-xs text-gray-500 mb-4">Layanan opsional agar perjalanan camping kamu bebas repot.</p>
+
+                        <div class="space-y-2.5">
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-cream-200 hover:bg-cream-50 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="addon-check custom-checkbox w-4 h-4 rounded" data-name="Antar & Jemput Alat" data-price="25000" onchange="recalculateOrder()">
+                                    <div>
+                                        <p class="font-semibold text-xs sm:text-sm text-ink">Pengantaran & Penjemputan Alat</p>
+                                        <p class="text-[11px] text-gray-500">Kurir mitra mengantar langsung ke rumah atau titik kumpul</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-xs text-forest-800">+Rp25.000</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-cream-200 hover:bg-cream-50 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="addon-check custom-checkbox w-4 h-4 rounded" data-name="Jasa Pemasangan Tenda" data-price="30000" onchange="recalculateOrder()">
+                                    <div>
+                                        <p class="font-semibold text-xs sm:text-sm text-ink">Jasa Pemasangan Tenda di Lokasi</p>
+                                        <p class="text-[11px] text-gray-500">Tenda sudah berdiri rapi saat kamu tiba di camping ground</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-xs text-forest-800">+Rp30.000</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-cream-200 hover:bg-cream-50 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="addon-check custom-checkbox w-4 h-4 rounded" data-name="Paket Pembersihan & Cuci" data-price="15000" onchange="recalculateOrder()">
+                                    <div>
+                                        <p class="font-semibold text-xs sm:text-sm text-ink">Paket Pembersihan & Perawatan Alat</p>
+                                        <p class="text-[11px] text-gray-500">Kembalikan alat dalam kondisi kotor tanpa biaya cuci tambahan</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-xs text-forest-800">+Rp15.000</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-cream-200 hover:bg-cream-50 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="addon-check custom-checkbox w-4 h-4 rounded" data-name="Perlindungan Kerusakan Ringan" data-price="10000" checked onchange="recalculateOrder()">
+                                    <div>
+                                        <p class="font-semibold text-xs sm:text-sm text-ink">Perlindungan Kerusakan (Damage Protection)</p>
+                                        <p class="text-[11px] text-gray-500">Perlindungan resleting/frame patah ringan (syarat transparan)</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-xs text-forest-800">+Rp10.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Sticky Order Summary & Promo/Referral (5 cols) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-3xl border border-cream-300 shadow-xl overflow-hidden">
+                        
+                        <!-- Card Top Banner -->
+                        <div class="bg-forest-900 text-white px-6 py-4 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display font-bold text-lg">Ringkasan Pesanan</h3>
+                                <p class="text-xs text-cream-200/80">Mitra: Rimba Adventure Bandung</p>
+                            </div>
+                            <span id="summaryDurationBadge" class="px-3 py-1 rounded-full bg-forest-800 border border-forest-700 text-xs font-bold text-cream-100">
+                                1 Hari
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-5">
+                            
+                            <!-- Promo & Referral Code Input (Sections 3.5 & 3.6) -->
+                            <div>
+                                <label class="block text-xs font-bold text-ink mb-1.5">Punya Kode Promo atau Referral Teman?</label>
+                                <div class="flex gap-2">
+                                    <input 
+                                        type="text" 
+                                        id="promoCodeInput" 
+                                        placeholder="Contoh: WEEKEND atau RIMBAFRIEND" 
+                                        class="flex-1 px-3.5 py-2 rounded-xl border border-cream-300 text-xs sm:text-sm uppercase font-semibold tracking-wide focus:outline-none focus:border-terracotta-500"
+                                    >
+                                    <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">
+                                        Gunakan
+                                    </button>
+                                </div>
+
+                                <!-- Quick clickable promo chips -->
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+                                    <button type="button" onclick="quickFillPromo('WEEKEND')" class="text-[11px] px-2 py-0.5 rounded bg-cream-100 hover:bg-terracotta-100 text-forest-900 font-medium border border-cream-300 transition">
+                                        WEEKEND (-15rb)
+                                    </button>
+                                    <button type="button" onclick="quickFillPromo('EARLYBIRD')" class="text-[11px] px-2 py-0.5 rounded bg-cream-100 hover:bg-terracotta-100 text-forest-900 font-medium border border-cream-300 transition">
+                                        EARLYBIRD (-10%)
+                                    </button>
+                                    <button type="button" onclick="quickFillPromo('RIMBAFRIEND')" class="text-[11px] px-2 py-0.5 rounded bg-cream-100 hover:bg-terracotta-100 text-terracotta-600 font-semibold border border-cream-300 transition">
+                                        RIMBAFRIEND (-20rb)
+                                    </button>
+                                </div>
+                                <p id="promoFeedback" class="text-xs mt-1.5 hidden"></p>
+                            </div>
+
+                            <!-- Cost Breakdown -->
+                            <div class="border-t border-b border-cream-200 py-4 space-y-2.5 text-sm">
+                                <div class="flex justify-between gap-4">
+                                    <span class="text-gray-600" id="summaryMainLabel">Sewa Tenda Dome (1 hr)</span>
+                                    <span class="font-semibold text-ink shrink-0" id="summaryMainPrice">Rp100.000</span>
+                                </div>
+
+                                <div id="summaryUpsellRow" class="flex justify-between gap-4 text-forest-800">
+                                    <span id="summaryUpsellLabel">Alat Tambahan (Lampu, Kompor)</span>
+                                    <span class="font-semibold shrink-0" id="summaryUpsellPrice">+Rp35.000</span>
+                                </div>
+
+                                <div id="summaryDurationDiscountRow" class="hidden flex justify-between gap-4 text-emerald-700">
+                                    <span id="summaryDurationDiscountLabel">Diskon Durasi Sewa</span>
+                                    <span class="font-semibold shrink-0" id="summaryDurationDiscountPrice">-Rp0</span>
+                                </div>
+
+                                <div id="summaryAddonRow" class="flex justify-between gap-4 text-gray-600">
+                                    <span id="summaryAddonLabel">Layanan Tambahan (1 terpilih)</span>
+                                    <span class="font-semibold text-ink shrink-0" id="summaryAddonPrice">+Rp10.000</span>
+                                </div>
+
+                                <div id="summaryPromoRow" class="hidden flex justify-between gap-4 text-terracotta-600">
+                                    <span id="summaryPromoLabel">Potongan Voucher</span>
+                                    <span class="font-bold shrink-0" id="summaryPromoPrice">-Rp0</span>
+                                </div>
+                            </div>
+
+                            <!-- Grand Total & Loyalty Points Earned -->
+                            <div>
+                                <div class="flex items-baseline justify-between">
+                                    <span class="font-display font-bold text-base text-ink">Total Pembayaran</span>
+                                    <span class="font-display font-extrabold text-2xl text-forest-900" id="summaryGrandTotal">Rp145.000</span>
+                                </div>
+                                <div class="mt-2 flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 text-xs">
+                                    <span class="text-amber-900 font-medium">Estimasi Poin Loyalitas Didapat:</span>
+                                    <span class="font-display font-bold text-amber-700" id="summaryPointsEarned">+145 Poin</span>
+                                </div>
+                            </div>
+
+                            <!-- Checkout CTA -->
+                            <button type="button" onclick="simulateCheckout()" class="w-full py-3.5 px-6 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-terracotta-500/25 transition transform hover:-translate-y-0.5">
+                                Lanjut Checkout & Kunci Stok
+                            </button>
+
+                            <!-- Transparency Notes (Section 7 of Document) -->
+                            <div class="p-3 rounded-xl bg-cream-100 text-[11px] text-gray-600 space-y-1 leading-relaxed">
+                                <p class="font-bold text-ink">Ketentuan Transparan Sebelum Checkout:</p>
+                                <p>• Deposit jaminan KTP/ID asli saat pengambilan alat.</p>
+                                <p>• Keterlambatan pengembalian dikenakan biaya sewa per jam/hari sesuai tarif.</p>
+                                <p>• Pembatalan H-2 sebelum jadwal sewa gratis pengembalian dana 100%.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 3: MEMBERSHIP & POIN LOYALITAS ==================== -->
+    <section id="membership" class="py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block text-xs font-bold tracking-wider uppercase text-terracotta-500 mb-1">Program Loyalitas Pelanggan</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+                    Makin Sering Camping, Makin Banyak Untungnya
+                </h2>
+                <p class="text-sm text-gray-600 mt-2">
+                    Setiap transaksi Rp1.000 menghasilkan <strong>1 Poin RimbaRent</strong>. Tukarkan poin dengan potongan harga sewa berikutnya atau naikkan level member kamu.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tier 1: Bronze -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-display font-bold text-xs">BRONZE EXPLORER</span>
+                            <span class="text-xs text-gray-500">0 – 499 Poin</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Keuntungan Dasar</h3>
+                        <p class="text-xs text-gray-500 mb-5">Otomatis aktif saat pertama kali mendaftar akun RimbaRent.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Kumpulkan 1 poin setiap transaksi Rp1.000</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Diskon dasar 5% untuk paket bundling pertama</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Bonus voucher ulang tahun senilai Rp20.000</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-200">
+                        <span class="text-xs font-semibold text-forest-800">Status Awal Member Baru</span>
+                    </div>
+                </div>
+
+                <!-- Tier 2: Silver -->
+                <div class="card-hover bg-white rounded-2xl p-6 border-2 border-forest-800 shadow-md flex flex-col justify-between relative">
+                    <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-forest-900 text-white text-[11px] font-bold">
+                        POPULER
+                    </span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-display font-bold text-xs">SILVER RANGER</span>
+                            <span class="text-xs text-gray-500">500 – 1.499 Poin</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Diskon Lebih Besar</h3>
+                        <p class="text-xs text-gray-500 mb-5">Untuk petualang rutin yang sering menjelajah alam bersama teman.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Diskon ekstra 10% untuk semua paket & alat satuan</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Akses promo khusus akhir pekan & liburan</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-forest-800 font-bold">✓</span>
+                                <span>Gratis 1x sewa lampu camping / matras tiap pesanan</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-200">
+                        <span class="text-xs font-semibold text-terracotta-600">1.5x Perolehan Poin Lebih Cepat</span>
+                    </div>
+                </div>
+
+                <!-- Tier 3: Gold -->
+                <div class="card-hover bg-forest-900 text-white rounded-2xl p-6 border border-forest-700 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-400 text-forest-950 font-display font-extrabold text-xs">GOLD SUMMIT</span>
+                            <span class="text-xs text-cream-200/80">1.500+ Poin</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Prioritas & Eksklusif</h3>
+                        <p class="text-xs text-cream-200/80 mb-5">Layanan VIP tanpa antre saat musim pendakian & liburan ramai.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream-100">
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-amber-400 font-bold">✓</span>
+                                <span>Prioritas booking stok tenda & carrier saat high season</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-amber-400 font-bold">✓</span>
+                                <span>Diskon eksklusif 15% + gratis layanan pembersihan alat</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-amber-400 font-bold">✓</span>
+                                <span>Gratis perpanjangan waktu pengembalian hingga 4 jam</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-forest-800">
+                        <span class="text-xs font-semibold text-amber-300">2x Poin Setiap Transaksi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 4: PROMO SPESIAL & PROGRAM REFERRAL ==================== -->
+    <section id="promo-referral" class="py-14 bg-cream-200/45 border-t border-cream-300/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- 4 Promo Cards (Section 3.5) -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-500">Penawaran Terbatas</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">Promo & Voucher Hemat</h2>
+                    </div>
+                    <p class="text-xs text-gray-600">Klik kode voucher untuk langsung menerapkannya di simulasi sewa.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Promo 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-terracotta-100 text-terracotta-600 text-[11px] font-bold mb-2">WEEKEND SPECIAL</span>
+                            <h3 class="font-display font-bold text-base text-ink">Potongan Akhir Pekan</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hemat langsung Rp15.000 untuk penyewaan mulai Jumat – Minggu.</p>
+                        </div>
+                        <button onclick="applyAndScrollToPromo('WEEKEND')" class="mt-4 w-full py-2 px-3 rounded-xl bg-cream-100 hover:bg-forest-900 hover:text-white text-forest-900 font-mono font-bold text-xs border border-dashed border-forest-800 transition">
+                            Kode: WEEKEND
+                        </button>
+                    </div>
+
+                    <!-- Promo 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold mb-2">EARLY BOOKING</span>
+                            <h3 class="font-display font-bold text-base text-ink">Pesan Lebih Awal -10%</h3>
+                            <p class="text-xs text-gray-500 mt-1">Booking minimal H-7 sebelum tanggal keberangkatan camping.</p>
+                        </div>
+                        <button onclick="applyAndScrollToPromo('EARLYBIRD')" class="mt-4 w-full py-2 px-3 rounded-xl bg-cream-100 hover:bg-forest-900 hover:text-white text-forest-900 font-mono font-bold text-xs border border-dashed border-forest-800 transition">
+                            Kode: EARLYBIRD
+                        </button>
+                    </div>
+
+                    <!-- Promo 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold mb-2">GROUP RENTAL</span>
+                            <h3 class="font-display font-bold text-base text-ink">Sewa Rombongan -25rb</h3>
+                            <p class="text-xs text-gray-500 mt-1">Khusus pesanan kelompok atau transaksi di atas Rp150.000.</p>
+                        </div>
+                        <button onclick="applyAndScrollToPromo('GROUPRENT')" class="mt-4 w-full py-2 px-3 rounded-xl bg-cream-100 hover:bg-forest-900 hover:text-white text-forest-900 font-mono font-bold text-xs border border-dashed border-forest-800 transition">
+                            Kode: GROUPRENT
+                        </button>
+                    </div>
+
+                    <!-- Promo 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-800 text-[11px] font-bold mb-2">SEASONAL PROMO</span>
+                            <h3 class="font-display font-bold text-base text-ink">Liburan Sekolah & Tahun Baru</h3>
+                            <p class="text-xs text-gray-500 mt-1">Potongan spesial Rp20.000 untuk semua paket Family & Couple.</p>
+                        </div>
+                        <button onclick="applyAndScrollToPromo('SEASONAL')" class="mt-4 w-full py-2 px-3 rounded-xl bg-cream-100 hover:bg-forest-900 hover:text-white text-forest-900 font-mono font-bold text-xs border border-dashed border-forest-800 transition">
+                            Kode: SEASONAL
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Program Banner (Section 3.6) -->
+            <div class="bg-forest-900 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-bold">
+                            PROGRAM REFERRAL • AJAK TEMAN CAMPING
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                            Bagikan Kode Referral, Dapat Voucher & Poin Gratis!
+                        </h3>
+                        <p class="text-sm text-cream-100/85 leading-relaxed">
+                            Ajak teman mendaki atau camping bareng! Temanmu langsung dapat <strong>diskon Rp20.000</strong> saat checkout pertama, dan kamu otomatis mendapat <strong>+250 Poin Loyalitas</strong> setelah transaksi temanmu selesai.
+                        </p>
+
+                        <!-- 4 Steps Flow from Document -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-3 rounded-xl bg-forest-800/80 border border-forest-700">
+                                <span class="text-terracotta-500 font-display font-bold text-xs">01. Bagikan</span>
+                                <p class="text-[11px] text-cream-100 mt-0.5">Kirim kode referral ke teman</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-forest-800/80 border border-forest-700">
+                                <span class="text-terracotta-500 font-display font-bold text-xs">02. Checkout</span>
+                                <p class="text-[11px] text-cream-100 mt-0.5">Teman input kode saat pesan</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-forest-800/80 border border-forest-700">
+                                <span class="text-terracotta-500 font-display font-bold text-xs">03. Validasi</span>
+                                <p class="text-[11px] text-cream-100 mt-0.5">Sistem verifikasi transaksi</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-forest-800/80 border border-forest-700">
+                                <span class="text-emerald-400 font-display font-bold text-xs">04. Hadiah</span>
+                                <p class="text-[11px] text-cream-100 mt-0.5">Poin & voucher langsung masuk</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Referral Box -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-cream-50 text-ink rounded-2xl p-6 shadow-lg">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Kode Referral Kamu</p>
+                            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream-100 border-2 border-dashed border-forest-800 mb-4">
+                                <input id="myReferralCode" type="text" value="RIMBAFRIEND" readonly class="bg-transparent font-mono font-extrabold text-lg text-forest-900 focus:outline-none w-full">
+                                <button onclick="copyReferralCode()" class="px-4 py-2 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shrink-0 transition">
+                                    Salin Kode
+                                </button>
+                            </div>
+                            <p id="copyFeedback" class="text-xs text-emerald-700 font-semibold mb-3 hidden">✓ Kode referral berhasil disalin! Siap dibagikan ke teman.</p>
+                            <button onclick="applyAndScrollToPromo('RIMBAFRIEND')" class="w-full py-2.5 px-4 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition">
+                                Coba Gunakan Kode Ini di Simulasi Checkout →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest-950 text-cream-200/80 py-12 border-t border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-forest-800">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-terracotta-500 flex items-center justify-center font-display font-extrabold text-lg text-white">R</div>
+                        <span class="font-display font-bold text-lg text-white">RimbaRent</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cream-200/75 max-w-md leading-relaxed">
+                        Platform penyewaan alat outdoor dan camping terpercaya di 25+ kota Indonesia. Stok terpantau real-time, peralatan bersih terawat, dan harga transparan tanpa biaya tersembunyi.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white mb-3">Layanan Pelanggan</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#paket-bundling" class="hover:text-terracotta-500 transition">Paket Bundling Camping</a></li>
+                        <li><a href="#simulasi-sewa" class="hover:text-terracotta-500 transition">Simulasi Sewa & Kalkulator</a></li>
+                        <li><a href="#membership" class="hover:text-terracotta-500 transition">Membership & Poin Loyalitas</a></li>
+                        <li><a href="#promo-referral" class="hover:text-terracotta-500 transition">Promo & Program Referral</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white mb-3">Kebijakan & Keamanan</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Cek Ketersediaan Stok Real-Time</li>
+                        <li>Syarat Deposit & Identitas Penyewa</li>
+                        <li>Perlindungan Kerusakan Transparan</li>
+                        <li>Aturan Pembatalan & Keterlambatan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+                <p>© 2026 RimbaRent — Sewa Alat Outdoor. Seluruh hak cipta dilindungi.</p>
+                <p>Dibangun untuk pengalaman petualangan alam yang praktis, hemat & bernilai.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DIALOG (CUSTOM MESSAGE BOX - NO ALERT) ==================== -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-200 transform transition-all">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta-500 text-white font-display font-bold flex items-center justify-center">R</div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg text-ink">Konfirmasi Pesanan</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 text-ink flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div id="modalBody" class="text-sm text-gray-600 space-y-3 leading-relaxed">
+                <!-- Dynamic content injected via JS -->
+            </div>
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-bold transition">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Application State
+        let state = {
+            mainItemName: 'Sewa Tenda Dome (Simulasi Standar)',
+            mainItemPricePerDay: 100000,
+            durationDays: 1,
+            durationDiscountRate: 0, // 0, 0.10, 0.1667, 0.24
+            appliedPromoCode: null
+        };
+
+        // Format currency to Indonesian Rupiah
+        function formatRupiah(amount) {
+            return 'Rp' + Math.round(amount).toLocaleString('id-ID');
+        }
+
+        // Set default rental date to tomorrow
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('rentalDate');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+            recalculateOrder();
+        });
+
+        // Update selected location across UI
+        function updateLocation(city) {
+            document.getElementById('heroLocationText').textContent = city;
+            const shortCity = city.split(',')[0];
+            document.getElementById('bundlingCityLabel').textContent = shortCity;
+        }
+
+        // Search Bar interaction
+        function handleSearch(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                document.getElementById('paket-bundling').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (query.includes('solo') || query.includes('couple') || query.includes('family') || query.includes('adventure') || query.includes('paket')) {
+                document.getElementById('paket-bundling').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('simulasi-sewa').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Filter Bundling Packages
+        function filterPackages(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-forest-900', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-ink', 'border', 'border-cream-300');
+            });
+            btnEl.classList.remove('bg-white', 'text-ink', 'border', 'border-cream-300');
+            btnEl.classList.add('bg-forest-900', 'text-white', 'shadow-sm');
+
+            document.querySelectorAll('.package-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Select a Bundling Package directly into the Profit Maximizer Simulator
+        function selectPackageToSimulator(name, pricePerDay) {
+            state.mainItemName = name;
+            state.mainItemPricePerDay = pricePerDay;
+
+            // Uncheck standard radio buttons and show selected custom banner
+            document.querySelectorAll('input[name="mainItem"]').forEach(r => r.checked = false);
+            const notice = document.getElementById('customPackageNotice');
+            document.getElementById('customPackageText').textContent = `Paket Terpilih: ${name} (${formatRupiah(pricePerDay)}/hari)`;
+            notice.classList.remove('hidden');
+
+            recalculateOrder();
+            document.getElementById('simulasi-sewa').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetToDefaultItem() {
+            const firstRadio = document.querySelector('input[name="mainItem"]');
+            firstRadio.checked = true;
+            document.getElementById('customPackageNotice').classList.add('hidden');
+            recalculateOrder();
+        }
+
+        // Set Duration & Discount Tier (Document Section 3.4)
+        function setDuration(days, discountRate, btnEl) {
+            state.durationDays = days;
+            state.durationDiscountRate = discountRate;
+
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                btn.classList.remove('border-forest-900', 'bg-forest-100/50');
+                btn.classList.add('border-cream-200');
+            });
+            btnEl.classList.remove('border-cream-200');
+            btnEl.classList.add('border-forest-900', 'bg-forest-100/50');
+
+            recalculateOrder();
+        }
+
+        // Check Date Availability feedback
+        function checkDateAvailability() {
+            const dateVal = document.getElementById('rentalDate').value;
+            const statusText = document.getElementById('dateStatusText');
+            if (dateVal) {
+                statusText.textContent = `✓ Stok terverifikasi tersedia untuk tanggal ${dateVal}.`;
+            }
+        }
+
+        // Promo & Referral Code Logic (Sections 3.5 & 3.6)
+        function quickFillPromo(code) {
+            document.getElementById('promoCodeInput').value = code;
+            applyPromoCode();
+        }
+
+        function applyAndScrollToPromo(code) {
+            document.getElementById('promoCodeInput').value = code;
+            applyPromoCode();
+            document.getElementById('simulasi-sewa').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applyPromoCode() {
+            const rawCode = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            const feedback = document.getElementById('promoFeedback');
+            const validCodes = ['WEEKEND', 'EARLYBIRD', 'GROUPRENT', 'SEASONAL', 'RIMBAFRIEND'];
+
+            feedback.classList.remove('hidden', 'text-emerald-700', 'text-red-600');
+
+            if (!rawCode) {
+                state.appliedPromoCode = null;
+                feedback.classList.add('hidden');
+                recalculateOrder();
+                return;
+            }
+
+            if (validCodes.includes(rawCode)) {
+                state.appliedPromoCode = rawCode;
+                feedback.textContent = `✓ Kode "${rawCode}" berhasil divalidasi dan diterapkan!`;
+                feedback.classList.add('text-emerald-700', 'font-semibold');
+            } else {
+                state.appliedPromoCode = null;
+                feedback.textContent = `✕ Kode tidak dikenali. Coba WEEKEND, EARLYBIRD, atau RIMBAFRIEND.`;
+                feedback.classList.add('text-red-600', 'font-medium');
+            }
+            recalculateOrder();
+        }
+
+        // Core Calculation Engine
+        function recalculateOrder() {
+            // Check if a radio button is active
+            const checkedRadio = document.querySelector('input[name="mainItem"]:checked');
+            if (checkedRadio) {
+                state.mainItemName = checkedRadio.value;
+                state.mainItemPricePerDay = parseInt(checkedRadio.dataset.price, 10);
+            }
+
+            // Upselling items
+            const upsells = [
+                document.getElementById('upsellLamp'),
+                document.getElementById('upsellStove'),
+                document.getElementById('upsellChair')
+            ].filter(el => el.checked);
+
+            const upsellPerDay = upsells.reduce((sum, el) => sum + parseInt(el.dataset.price, 10), 0);
+            const upsellNames = upsells.map(el => el.dataset.name);
+
+            // Update Comparison Box (1-day benchmark like Section 6)
+            document.getElementById('compWithoutUpsell').textContent = formatRupiah(state.mainItemPricePerDay);
+            document.getElementById('compWithUpsell').textContent = formatRupiah(state.mainItemPricePerDay + upsellPerDay);
+            document.getElementById('upsellBadgeCount').textContent = upsells.length > 0 ? `+${upsells.length} Alat Terpilih` : 'Tanpa Tambahan';
+
+            // Base totals over selected duration
+            const days = state.durationDays;
+            const mainTotalBeforeDisc = state.mainItemPricePerDay * days;
+            const upsellTotalBeforeDisc = upsellPerDay * days;
+            const rentalSubtotal = mainTotalBeforeDisc + upsellTotalBeforeDisc;
+
+            // Duration Discount
+            // Note: If user chooses the 50k/day demo item, match exact document numbers (1d=50k, 2d=90k, 3d=125k, 5d=190k)
+            let durationDiscount = Math.round(rentalSubtotal * state.durationDiscountRate);
+            if (state.mainItemPricePerDay === 50000 && upsellPerDay === 0) {
+                const exactDocTotals = { 1: 50000, 2: 90000, 3: 125000, 5: 190000 };
+                if (exactDocTotals[days]) {
+                    durationDiscount = rentalSubtotal - exactDocTotals[days];
+                }
+            }
+
+            // Add-on Services (Flat per order)
+            const checkedAddons = Array.from(document.querySelectorAll('.addon-check:checked'));
+            const addonTotal = checkedAddons.reduce((sum, el) => sum + parseInt(el.dataset.price, 10), 0);
+
+            // Promo / Referral Discount
+            let promoDiscount = 0;
+            const afterDurationTotal = rentalSubtotal - durationDiscount + addonTotal;
+
+            if (state.appliedPromoCode === 'WEEKEND') promoDiscount = 15000;
+            if (state.appliedPromoCode === 'EARLYBIRD') promoDiscount = Math.round((rentalSubtotal - durationDiscount) * 0.10);
+            if (state.appliedPromoCode === 'GROUPRENT') promoDiscount = afterDurationTotal >= 150000 ? 25000 : 15000;
+            if (state.appliedPromoCode === 'SEASONAL') promoDiscount = 20000;
+            if (state.appliedPromoCode === 'RIMBAFRIEND') promoDiscount = 20000;
+
+            const grandTotal = Math.max(0, afterDurationTotal - promoDiscount);
+            const pointsEarned = Math.floor(grandTotal / 1000);
+
+            // Update Summary DOM
+            document.getElementById('summaryDurationBadge').textContent = `${days} Hari`;
+            document.getElementById('summaryMainLabel').textContent = `${state.mainItemName} (${days} hr)`;
+            document.getElementById('summaryMainPrice').textContent = formatRupiah(mainTotalBeforeDisc);
+
+            const upsellRow = document.getElementById('summaryUpsellRow');
+            if (upsells.length > 0) {
+                upsellRow.classList.remove('hidden');
+                document.getElementById('summaryUpsellLabel').textContent = `Tambahan: ${upsellNames.join(', ')} (${days} hr)`;
+                document.getElementById('summaryUpsellPrice').textContent = `+${formatRupiah(upsellTotalBeforeDisc)}`;
+            } else {
+                upsellRow.classList.add('hidden');
+            }
+
+            const durRow = document.getElementById('summaryDurationDiscountRow');
+            if (durationDiscount > 0) {
+                durRow.classList.remove('hidden');
+                document.getElementById('summaryDurationDiscountLabel').textContent = `Diskon Durasi Sewa (${days} Hari)`;
+                document.getElementById('summaryDurationDiscountPrice').textContent = `-${formatRupiah(durationDiscount)}`;
+            } else {
+                durRow.classList.add('hidden');
+            }
+
+            const addonRow = document.getElementById('summaryAddonRow');
+            if (checkedAddons.length > 0) {
+                addonRow.classList.remove('hidden');
+                document.getElementById('summaryAddonLabel').textContent = `Layanan Tambahan (${checkedAddons.length} dipilih)`;
+                document.getElementById('summaryAddonPrice').textContent = `+${formatRupiah(addonTotal)}`;
+            } else {
+                addonRow.classList.add('hidden');
+            }
+
+            const promoRow = document.getElementById('summaryPromoRow');
+            if (promoDiscount > 0) {
+                promoRow.classList.remove('hidden');
+                document.getElementById('summaryPromoLabel').textContent = `Voucher (${state.appliedPromoCode})`;
+                document.getElementById('summaryPromoPrice').textContent = `-${formatRupiah(promoDiscount)}`;
+            } else {
+                promoRow.classList.add('hidden');
+            }
+
+            document.getElementById('summaryGrandTotal').textContent = formatRupiah(grandTotal);
+            document.getElementById('summaryPointsEarned').textContent = `+${pointsEarned} Poin`;
+        }
+
+        // Copy Referral Code (Using safe execCommand fallback for iFrame compatibility)
+        function copyReferralCode() {
+            const copyInput = document.getElementById('myReferralCode');
+            copyInput.select();
+            copyInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                // Fallback ignored
+            }
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 4000);
+        }
+
+        // Modal Handlers
+        function simulateCheckout() {
+            const totalText = document.getElementById('summaryGrandTotal').textContent;
+            const pointsText = document.getElementById('summaryPointsEarned').textContent;
+            const dateVal = document.getElementById('rentalDate').value || 'Besok';
+            const city = document.getElementById('citySelector').value;
+
+            document.getElementById('modalTitle').textContent = 'Stok Berhasil Dikunci!';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium">
+                    ✓ Sistem telah memverifikasi ketersediaan alat pada tanggal <strong>${dateVal}</strong> di area <strong>${city}</strong>.
+                </div>
+                <p><strong>Item Utama:</strong> ${state.mainItemName} (${state.durationDays} Hari)</p>
+                <p><strong>Total Pembayaran:</strong> <span class="font-bold text-forest-900">${totalText}</span></p>
+                <p><strong>Reward Member:</strong> Kamu akan mendapatkan <span class="font-bold text-amber-700">${pointsText}</span> setelah transaksi selesai.</p>
+                <p class="text-xs text-gray-500 pt-2 border-t border-cream-200">Siapkan identitas asli (KTP/SIM) sebagai deposit saat pengambilan alat di mitra rental.</p>
+            `;
+            openModal();
+        }
+
+        function openAuthModal(mode) {
+            document.getElementById('modalTitle').textContent = mode === 'Daftar' ? 'Daftar Akun RimbaRent' : 'Masuk ke Akun RimbaRent';
+            document.getElementById('modalBody').innerHTML = `
+                <p class="text-xs text-gray-500">
+                    ${mode === 'Daftar' 
+                        ? 'Gabung sekarang untuk langsung menjadi member Bronze Explorer, kumpulkan poin loyalitas, dan dapatkan kode referral pribadimu.' 
+                        : 'Masuk untuk melihat riwayat penyewaan, saldo poin loyalitas, dan kode referral milikmu.'}
+                </p>
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Email atau Nomor WhatsApp</label>
+                        <input type="text" placeholder="nama@email.com" class="w-full px-3.5 py-2 rounded-xl border border-cream-300 text-sm focus:outline-none focus:border-forest-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Kata Sandi</label>
+                        <input type="password" placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-cream-300 text-sm focus:outline-none focus:border-forest-800">
+                    </div>
+                </div>
+            `;
+            openModal();
+        }
+
+        function openModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
